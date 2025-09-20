@@ -1,0 +1,18 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+<p>PAGE</p>
+
+<div class="result">
+    <h2>Popular Words</h2>
+    <ul>
+        {% for word in words %}
+            <li>
+                <b>{{ word.text }}</b> — searched {{ word.search_count }} times
+            </li>
+        {% empty %}
+            <li>No popular words yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

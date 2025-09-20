@@ -1,0 +1,17 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+<p>PAGE</p>
+
+<div class="result">
+    <h2>Random Word</h2>
+    {% if word %}
+        <h3>{{ word.text }}</h3>
+        <p><b>Definition:</b> {{ word.definition }}</p>
+        <p><b>Search count:</b> {{ word.search_count }}</p>
+        <button onclick="window.location.reload();">Show Another Random Word</button>
+    {% else %}
+        <p>No words in the database yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

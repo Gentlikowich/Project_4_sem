@@ -1,0 +1,19 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+<p>PAGE</p>
+
+<div class="result">
+    <h2>Search History</h2>
+    <ul>
+        {% for item in history %}
+            <li>
+                <b>{{ item.word.text }}</b>
+                <small>(searched at {{ item.searched_at }})</small>
+            </li>
+        {% empty %}
+            <li>No search history yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

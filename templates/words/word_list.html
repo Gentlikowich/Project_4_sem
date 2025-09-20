@@ -1,0 +1,16 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+<div class="result">
+    <h2>All Words</h2>
+    <ul>
+        {% for word in words %}
+            <li>
+                <b>{{ word.text }}</b>: {{ word.definition }}
+            </li>
+        {% empty %}
+            <li>No words found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

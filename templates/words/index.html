@@ -1,0 +1,42 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+<div class="search-container">
+    <h2>Search for a Word</h2>
+    <input type="text" id="wordInput" placeholder="Enter a word to explore..." />
+    <button onclick="searchWord()">Search</button>
+</div>
+
+<div id="result"></div>
+
+<div class="result">
+    <h3>Recently Searched Words</h3>
+    <div class="word-list">
+        {% for word in recent_words %}
+        <div class="word-card">
+            <h4>{{ word.text }}</h4>
+            <p><small>Searched {{ word.search_count }} times</small></p>
+            <button onclick="document.getElementById('wordInput').value='{{ word.text }}'; searchWord();" 
+                    style="padding: 5px 10px; font-size: 12px;">
+                Explore
+            </button>
+        </div>
+        {% empty %}
+        <p>No words searched yet. Try searching for words like "happy", "big", "fast", or "good"!</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="result">
+    <h3>Available Pages</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+        <button onclick="window.location.href='/words/'">List All Words</button>
+        <button onclick="window.location.href='/api/random/'">Random Word</button>
+        <button onclick="window.location.href='/api/popular/'">Popular Words</button>
+        <button onclick="window.location.href='/api/history/'">Search History</button>
+    </div>
+    <p style="margin-top:15px; font-size:14px; color:#555;">
+        <b>Tip:</b> To get details for a specific word, use the search above!
+    </p>
+</div>
+{% endblock %}
